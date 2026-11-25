@@ -26,7 +26,8 @@ class CsvLogger
             'ts_iso', 'env', 'scenario_id', 'description',
             'method', 'path',
             'status', 'success', 'latency_ms',
-            'messageId', 'traceId', 'error'
+            'messageId', 'traceId', 'error',
+            'request_json', 'response_json'
         ]);
     }
 

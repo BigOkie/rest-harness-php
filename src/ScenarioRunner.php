@@ -164,16 +164,18 @@ class ScenarioRunner
                 return $this->generateRandomPan();
 
             case 'rndexp':
-                // MMYY, future expiry within next 5 years (similar to faker.date.future({years: 5}))
+            case 'rndexpff1':
+                // Future expiry within the next 5 years.
+                // Legacy: MMYY
+                // FF1: MMYYYY
                 $now = new \DateTimeImmutable('now');
                 $max = $now->modify('+5 years');
                 $minTs = (int)$now->format('U');
                 $maxTs = (int)$max->format('U');
                 $ts = random_int($minTs, $maxTs);
                 $dt = (new \DateTimeImmutable('@' . $ts))->setTimezone(new \DateTimeZone(date_default_timezone_get()));
-                $month = (int)$dt->format('m');
-                $year  = (int)$dt->format('y');
-                return sprintf('%02d%02d', $month, $year);
+
+                return $dt->format($key === 'rndexpff1' ? 'mY' : 'my');
 
             case 'rndcvv':
                 // 3-digit CVV
@@ -370,31 +372,13 @@ class ScenarioRunner
                 $error = "Expected HTTP {$sc['expectStatus']}, got {$status}";
             }
 
- if ($success && isset($sc['expectJsonEquals'])) {
-    // Allow placeholders like {{bfid_omit1}} in expected values
-    $expectJsonEquals = $this->substitute($sc['expectJsonEquals']);
-    if (!is_array($expectJsonEquals)) {
-        // Fallback in the unlikely event substitute() returns non-array
-        $expectJsonEquals = $sc['expectJsonEquals'];
-    }
-
-    foreach ($expectJsonEquals as $field => $expected) {
-        $actual = $this->extractField($json, $field);
-        if ($actual !== $expected) {
-            $success = false;
-            $error = "Mismatch $field: expected "
-                   . var_export($expected, true)
-                   . " got "
-                   . var_export($actual, true);
-            break;
-        }
-    }
-}
-
-
             if ($success && isset($sc['expectJsonEquals'])) {
-                foreach ($sc['expectJsonEquals'] as $field => $expected) {
+                // Resolve dynamic and stored variables in expected values.
+                $expectJsonEquals = $this->substitute($sc['expectJsonEquals']);
+
+                foreach ($expectJsonEquals as $field => $expected) {
                     $actual = $this->extractField($json, $field);
+
                     if ($actual !== $expected) {
                         $success = false;
                         $error = "Mismatch $field: expected "
@@ -405,7 +389,17 @@ class ScenarioRunner
                     }
                 }
             }
+            // Store values from the resolved request payload.
+            if ($success && isset($sc['storeRequest'])) {
+                foreach ($sc['storeRequest'] as $key => $field) {
+                    $val = $this->extractField($body, $field);
+                    if ($val !== null) {
+                        $this->state->set($key, $val);
+                    }
+                }
+            }
 
+            // Store values from the API response.
             if ($success && isset($sc['store'])) {
                 foreach ($sc['store'] as $key => $field) {
                     $val = $this->extractField($json, $field);
@@ -452,7 +446,11 @@ class ScenarioRunner
             sprintf('%.1f', $latMs),
             $msgId ?? '',
             $traceId ?? '',
-            $error ?? ''
+            $error ?? '',
+            $body !== null
+                ? json_encode($body, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE)
+                : '',
+            $resp['body'] ?? ''
         ]);
 
         echo $success

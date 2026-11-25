@@ -1,0 +1,274 @@
+[
+    {
+        "id": "ff1-tokenize-dynamic-omit0",
+        "auth": "basic",
+        "description": "FF1 tokenize with omit=0 (tokens returned, not readable via /read)",
+        "method": "POST",
+        "path": "/tokenization/tokenize",
+        "query": {
+            "omit": 0
+        },
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "reference": "FF1 Tokenization omit0 {{mytimestamp}}",
+            "templateRef": "ff1-test",
+            "values": [
+                {
+                    "name": "card_holder",
+                    "value": "{{rndnm}}"
+                },
+                {
+                    "name": "card_number",
+                    "value": "{{rndcc}}"
+                },
+                {
+                    "name": "card_exp",
+                    "value": "{{rndexpff1}}"
+                },
+                {
+                    "name": "card_cvv",
+                    "value": "{{rndcvv}}"
+                }
+            ]
+        },
+        "expectStatus": 200,
+        "expectJsonFields": [
+            "messageId",
+            "bfid",
+            "values"
+        ],
+        "storeRequest": {
+            "original_card_number_omit0": "values[name=card_number].value"
+        },
+        "store": {
+            "bfid_omit0": "bfid",
+            "token_card_number_omit0": "values[name=card_number].value"
+        }
+    },
+    {
+        "id": "ff1-detokenize-card-number-omit0",
+        "auth": "basic",
+        "description": "FF1 detokenize card_number using omit=0 BFID and returned token",
+        "method": "POST",
+        "path": "/tokenization/detokenize",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "reference": "FF1 Detokenize omit0 {{mytimestamp}}",
+            "bfid": "{{bfid_omit0}}",
+            "values": [
+                {
+                    "name": "card_number",
+                    "value": "{{token_card_number_omit0}}"
+                }
+            ]
+        },
+        "expectStatus": 200,
+        "expectJsonFields": [
+            "messageId",
+            "values"
+        ],
+        "expectJsonEquals": {
+            "values.0.name": "card_number",
+            "values.0.value": "{{original_card_number_omit0}}"
+        }
+    },
+    {
+        "id": "ff1-tokenize-dynamic-omit1",
+        "auth": "basic",
+        "description": "FF1 tokenize with omit=1 (store only, no tokens in response)",
+        "method": "POST",
+        "path": "/tokenization/tokenize",
+        "query": {
+            "omit": 1
+        },
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "reference": "FF1 Tokenization omit1 {{mytimestamp}}",
+            "templateRef": "ff1-test",
+            "values": [
+                {
+                    "name": "card_holder",
+                    "value": "{{rndnm}}"
+                },
+                {
+                    "name": "card_number",
+                    "value": "{{rndcc}}"
+                },
+                {
+                    "name": "card_exp",
+                    "value": "{{rndexpff1}}"
+                },
+                {
+                    "name": "card_cvv",
+                    "value": "{{rndcvv}}"
+                }
+            ]
+        },
+        "expectStatus": 200,
+        "expectJsonFields": [
+            "messageId",
+            "bfid"
+        ],
+        "storeRequest": {
+            "original_card_number_omit1": "values[name=card_number].value"
+        },
+        "store": {
+            "bfid_omit1": "bfid"
+        }
+    },
+    {
+        "id": "ff1-read-omit1",
+        "auth": "basic",
+        "description": "Read FF1 tokens for omit=1 BFID",
+        "method": "POST",
+        "path": "/tokenization/read",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "reference": "FF1 READ omit1 {{mytimestamp}}",
+            "bfid": "{{bfid_omit1}}"
+        },
+        "expectStatus": 200,
+        "expectJsonFields": [
+            "messageId",
+            "bfid",
+            "values"
+        ],
+        "store": {
+            "token_card_number_omit1": "values[name=card_number].value"
+        }
+    },
+    {
+        "id": "ff1-detokenize-card-number-omit1",
+        "auth": "basic",
+        "description": "FF1 detokenize card_number using omit=1 BFID and token from READ",
+        "method": "POST",
+        "path": "/tokenization/detokenize",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "reference": "FF1 Detokenize omit1 {{mytimestamp}}",
+            "bfid": "{{bfid_omit1}}",
+            "values": [
+                {
+                    "name": "card_number",
+                    "value": "{{token_card_number_omit1}}"
+                }
+            ]
+        },
+        "expectStatus": 200,
+        "expectJsonFields": [
+            "messageId",
+            "values"
+        ],
+        "expectJsonEquals": {
+            "values.0.name": "card_number",
+            "values.0.value": "{{original_card_number_omit1}}"
+        }
+    },
+    {
+        "id": "ff1-tokenize-dynamic-omit2",
+        "auth": "basic",
+        "description": "FF1 tokenize with omit=2 (store and return tokens)",
+        "method": "POST",
+        "path": "/tokenization/tokenize",
+        "query": {
+            "omit": 2
+        },
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "reference": "FF1 Tokenization omit2 {{mytimestamp}}",
+            "templateRef": "ff1-test",
+            "values": [
+                {
+                    "name": "card_holder",
+                    "value": "{{rndnm}}"
+                },
+                {
+                    "name": "card_number",
+                    "value": "{{rndcc}}"
+                },
+                {
+                    "name": "card_exp",
+                    "value": "{{rndexpff1}}"
+                },
+                {
+                    "name": "card_cvv",
+                    "value": "{{rndcvv}}"
+                }
+            ]
+        },
+        "expectStatus": 200,
+        "expectJsonFields": [
+            "messageId",
+            "bfid",
+            "values"
+        ],
+        "storeRequest": {
+            "original_card_number_omit2": "values[name=card_number].value"
+        },
+        "store": {
+            "bfid_omit2": "bfid",
+            "token_card_number_omit2": "values[name=card_number].value"
+        }
+    },
+    {
+        "id": "ff1-read-omit2",
+        "auth": "basic",
+        "description": "Read FF1 tokens for omit=2 BFID",
+        "method": "POST",
+        "path": "/tokenization/read",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "reference": "FF1 READ omit2 {{mytimestamp}}",
+            "bfid": "{{bfid_omit2}}"
+        },
+        "expectStatus": 200,
+        "expectJsonFields": [
+            "messageId",
+            "bfid",
+            "values"
+        ]
+    },
+    {
+        "id": "ff1-detokenize-card-number-omit2",
+        "auth": "basic",
+        "description": "FF1 detokenize card_number using omit=2 BFID and returned token",
+        "method": "POST",
+        "path": "/tokenization/detokenize",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "reference": "FF1 Detokenize omit2 {{mytimestamp}}",
+            "bfid": "{{bfid_omit2}}",
+            "values": [
+                {
+                    "name": "card_number",
+                    "value": "{{token_card_number_omit2}}"
+                }
+            ]
+        },
+        "expectStatus": 200,
+        "expectJsonFields": [
+            "messageId",
+            "values"
+        ],
+        "expectJsonEquals": {
+            "values.0.name": "card_number",
+            "values.0.value": "{{original_card_number_omit2}}"
+        }
+    }
+]
