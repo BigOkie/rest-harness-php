@@ -1,0 +1,451 @@
+[
+	{
+		"id": "smb-batch-tokenize-omit1",
+		"auth": "hmac",
+		"description": "Batch tokenize 5 items with omit=1 (tokens stored, not returned)",
+		"method": "POST",
+		"path": "/tokenization/batch/tokenize",
+		"query": {
+			"omit": 1
+		},
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "Batch tokenize omit1 {{mytimestamp}}",
+			"templateRef": "scx-470",
+			"batches": [
+				{
+					"reference": "omit1-batch-1",
+					"values": [
+						{
+							"name": "card_holder",
+							"value": "{{rndnm}}"
+						},
+						{
+							"name": "card_number",
+							"value": "{{rndcc}}"
+						},
+						{
+							"name": "card_exp",
+							"value": "{{rndexp}}"
+						},
+						{
+							"name": "card_cvv",
+							"value": "{{rndcvv}}"
+						}
+					]
+				},
+				{
+					"reference": "omit1-batch-2",
+					"values": [
+						{
+							"name": "card_holder",
+							"value": "{{rndnm}}"
+						},
+						{
+							"name": "card_number",
+							"value": "{{rndcc}}"
+						},
+						{
+							"name": "card_exp",
+							"value": "{{rndexp}}"
+						},
+						{
+							"name": "card_cvv",
+							"value": "{{rndcvv}}"
+						}
+					]
+				},
+				{
+					"reference": "omit1-batch-3",
+					"values": [
+						{
+							"name": "card_holder",
+							"value": "{{rndnm}}"
+						},
+						{
+							"name": "card_number",
+							"value": "{{rndcc}}"
+						},
+						{
+							"name": "card_exp",
+							"value": "{{rndexp}}"
+						},
+						{
+							"name": "card_cvv",
+							"value": "{{rndcvv}}"
+						}
+					]
+				},
+				{
+					"reference": "omit1-batch-4",
+					"values": [
+						{
+							"name": "card_holder",
+							"value": "{{rndnm}}"
+						},
+						{
+							"name": "card_number",
+							"value": "{{rndcc}}"
+						},
+						{
+							"name": "card_exp",
+							"value": "{{rndexp}}"
+						},
+						{
+							"name": "card_cvv",
+							"value": "{{rndcvv}}"
+						}
+					]
+				},
+				{
+					"reference": "omit1-batch-5",
+					"values": [
+						{
+							"name": "card_holder",
+							"value": "{{rndnm}}"
+						},
+						{
+							"name": "card_number",
+							"value": "{{rndcc}}"
+						},
+						{
+							"name": "card_exp",
+							"value": "{{rndexp}}"
+						},
+						{
+							"name": "card_cvv",
+							"value": "{{rndcvv}}"
+						}
+					]
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"batches"
+		],
+		"store": {
+			"bfid_omit1_0": "batches.0.bfid",
+			"bfid_omit1_2": "batches.2.bfid",
+			"bfid_omit1_4": "batches.4.bfid"
+		}
+	},
+	{
+		"id": "smb-batch-read-omit1-subset",
+		"auth": "hmac",
+		"description": "Batch READ subset for omit=1 BFIDs (0,2,4)",
+		"method": "POST",
+		"path": "/tokenization/batch/read",
+		"query": {},
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "Batch READ omit1 {{mytimestamp}}",
+			"batches": [
+				{
+					"reference": "omit1-read-0",
+					"bfid": "{{bfid_omit1_0}}"
+				},
+				{
+					"reference": "omit1-read-2",
+					"bfid": "{{bfid_omit1_2}}"
+				},
+				{
+					"reference": "omit1-read-4",
+					"bfid": "{{bfid_omit1_4}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"batches"
+		],
+		"store": {
+			"token_read_omit1_0": "batches.0.values[name=card_number].value",
+			"token_read_omit1_2": "batches.1.values[name=card_number].value",
+			"token_read_omit1_4": "batches.2.values[name=card_number].value"
+		}
+	},
+	{
+		"id": "smb-batch-detokenize-omit1-subset",
+		"auth": "hmac",
+		"description": "Detokenize card_number for subset of omit=1 batch items using values from batch/read",
+		"method": "POST",
+		"path": "/tokenization/batch/detokenize",
+		"query": {},
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "Batch detokenize omit1 subset {{mytimestamp}}",
+			"batches": [
+				{
+					"reference": "omit1-detok-0",
+					"bfid": "{{bfid_omit1_0}}",
+					"values": [
+						{
+							"name": "card_number",
+							"value": "{{token_read_omit1_0}}"
+						}
+					]
+				},
+				{
+					"reference": "omit1-detok-2",
+					"bfid": "{{bfid_omit1_2}}",
+					"values": [
+						{
+							"name": "card_number",
+							"value": "{{token_read_omit1_2}}"
+						}
+					]
+				},
+				{
+					"reference": "omit1-detok-4",
+					"bfid": "{{bfid_omit1_4}}",
+					"values": [
+						{
+							"name": "card_number",
+							"value": "{{token_read_omit1_4}}"
+						}
+					]
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"batches"
+		]
+	},
+	{
+		"id": "smb-batch-tokenize-omit2",
+		"auth": "hmac",
+		"description": "Batch tokenize 5 items with omit=2 (tokens returned and stored)",
+		"method": "POST",
+		"path": "/tokenization/batch/tokenize",
+		"query": {
+			"omit": 2
+		},
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "Batch tokenize omit2 {{mytimestamp}}",
+			"templateRef": "scx-470",
+			"batches": [
+				{
+					"reference": "omit2-batch-1",
+					"values": [
+						{
+							"name": "card_holder",
+							"value": "{{rndnm}}"
+						},
+						{
+							"name": "card_number",
+							"value": "{{rndcc}}"
+						},
+						{
+							"name": "card_exp",
+							"value": "{{rndexp}}"
+						},
+						{
+							"name": "card_cvv",
+							"value": "{{rndcvv}}"
+						}
+					]
+				},
+				{
+					"reference": "omit2-batch-2",
+					"values": [
+						{
+							"name": "card_holder",
+							"value": "{{rndnm}}"
+						},
+						{
+							"name": "card_number",
+							"value": "{{rndcc}}"
+						},
+						{
+							"name": "card_exp",
+							"value": "{{rndexp}}"
+						},
+						{
+							"name": "card_cvv",
+							"value": "{{rndcvv}}"
+						}
+					]
+				},
+				{
+					"reference": "omit2-batch-3",
+					"values": [
+						{
+							"name": "card_holder",
+							"value": "{{rndnm}}"
+						},
+						{
+							"name": "card_number",
+							"value": "{{rndcc}}"
+						},
+						{
+							"name": "card_exp",
+							"value": "{{rndexp}}"
+						},
+						{
+							"name": "card_cvv",
+							"value": "{{rndcvv}}"
+						}
+					]
+				},
+				{
+					"reference": "omit2-batch-4",
+					"values": [
+						{
+							"name": "card_holder",
+							"value": "{{rndnm}}"
+						},
+						{
+							"name": "card_number",
+							"value": "{{rndcc}}"
+						},
+						{
+							"name": "card_exp",
+							"value": "{{rndexp}}"
+						},
+						{
+							"name": "card_cvv",
+							"value": "{{rndcvv}}"
+						}
+					]
+				},
+				{
+					"reference": "omit2-batch-5",
+					"values": [
+						{
+							"name": "card_holder",
+							"value": "{{rndnm}}"
+						},
+						{
+							"name": "card_number",
+							"value": "{{rndcc}}"
+						},
+						{
+							"name": "card_exp",
+							"value": "{{rndexp}}"
+						},
+						{
+							"name": "card_cvv",
+							"value": "{{rndcvv}}"
+						}
+					]
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"batches"
+		],
+		"store": {
+			"bfid_omit2_0": "batches.0.bfid",
+			"token_omit2_0": "batches.0.values[name=card_number].value",
+			"bfid_omit2_2": "batches.2.bfid",
+			"token_omit2_2": "batches.2.values[name=card_number].value",
+			"bfid_omit2_4": "batches.4.bfid",
+			"token_omit2_4": "batches.4.values[name=card_number].value"
+		}
+	},
+	{
+		"id": "smb-batch-read-omit2-subset",
+		"auth": "hmac",
+		"description": "Batch READ subset for omit=2 BFIDs (0,2,4)",
+		"method": "POST",
+		"path": "/tokenization/batch/read",
+		"query": {},
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "Batch READ omit2 {{mytimestamp}}",
+			"batches": [
+				{
+					"reference": "omit2-read-0",
+					"bfid": "{{bfid_omit2_0}}"
+				},
+				{
+					"reference": "omit2-read-2",
+					"bfid": "{{bfid_omit2_2}}"
+				},
+				{
+					"reference": "omit2-read-4",
+					"bfid": "{{bfid_omit2_4}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"batches"
+		],
+		"store": {
+			"token_read_omit2_0": "batches.0.values[name=card_number].value",
+			"token_read_omit2_2": "batches.1.values[name=card_number].value",
+			"token_read_omit2_4": "batches.2.values[name=card_number].value"
+		}
+	},
+	{
+		"id": "smb-batch-detokenize-omit2-subset",
+		"auth": "hmac",
+		"description": "Detokenize card_number for subset of omit=2 batch items using tokens from batch/read",
+		"method": "POST",
+		"path": "/tokenization/batch/detokenize",
+		"query": {},
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "Batch detokenize omit2 subset {{mytimestamp}}",
+			"batches": [
+				{
+					"reference": "omit2-detok-0",
+					"bfid": "{{bfid_omit2_0}}",
+					"values": [
+						{
+							"name": "card_number",
+							"value": "{{token_read_omit2_0}}"
+						}
+					]
+				},
+				{
+					"reference": "omit2-detok-2",
+					"bfid": "{{bfid_omit2_2}}",
+					"values": [
+						{
+							"name": "card_number",
+							"value": "{{token_read_omit2_2}}"
+						}
+					]
+				},
+				{
+					"reference": "omit2-detok-4",
+					"bfid": "{{bfid_omit2_4}}",
+					"values": [
+						{
+							"name": "card_number",
+							"value": "{{token_read_omit2_4}}"
+						}
+					]
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"batches"
+		]
+	}
+]

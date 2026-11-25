@@ -1,0 +1,80 @@
+[
+  {
+    "id": "smb-hmac-partner-validate",
+    "auth": "hmac",
+    "description": "HMAC /partner/validate sanity check",
+    "method": "POST",
+    "path": "/partner/validate",
+    "query": {},
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "reference": "HMAC partner validate {{mytimestamp}}"
+    },
+    "expectStatus": 200,
+    "expectJsonFields": [
+      "messageId"
+    ]
+  },
+
+  {
+    "id": "smb-hmac-template-validate",
+    "auth": "hmac",
+    "description": "HMAC /template/validate sanity check for a known templateRef",
+    "method": "POST",
+    "path": "/template/validate",
+    "query": {},
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "reference": "HMAC template validate {{mytimestamp}}",
+      "templateRef": "{{TEMPLATE_REF}}"
+    },
+    "expectStatus": 200,
+    "expectJsonFields": [
+      "messageId"
+    ]
+  },
+
+  {
+    "id": "smb-basic-partner-validate",
+    "auth": "basic",
+    "description": "BASIC /partner/validate sanity check",
+    "method": "POST",
+    "path": "/partner/validate",
+    "query": {},
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "reference": "BASIC partner validate {{mytimestamp}}"
+    },
+    "expectStatus": 200,
+    "expectJsonFields": [
+      "messageId"
+    ]
+  },
+
+  {
+    "id": "smb-basic-template-validate",
+    "auth": "basic",
+    "description": "BASIC /template/validate sanity check for a known templateRef",
+    "method": "POST",
+    "path": "/template/validate",
+    "query": {},
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "reference": "BASIC template validate {{mytimestamp}}",
+      "templateRef": "{{TEMPLATE_REF}}"
+    },
+    "expectStatus": 200,
+    "expectJsonFields": [
+      "messageId"
+    ]
+  }
+]
+

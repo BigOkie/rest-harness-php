@@ -1,0 +1,73 @@
+[
+	{
+		"id": "smb-basic-ntb-create-visa",
+		"auth": "basic",
+		"description": "Create a Visa network token bundle (happy path, BASIC auth)",
+		"method": "POST",
+		"path": "/network-token-bundle",
+		"headers": {
+			"Content-Type": "application/json",
+			"scx-client-reference": "cl00060"
+		},
+		"body": {
+			"cardNumber": "4622943123100670",
+			"expirationMonth": "12",
+			"expirationYear": "2026",
+			"securityCode": "306"
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"networkTokenBundleId"
+		],
+		"store": {
+			"nettoken_bundle_id_visa": "networkTokenBundleId"
+		}
+	},
+	{
+		"id": "smb-basic-ntb-get-visa",
+		"auth": "basic",
+		"description": "GET Visa network token bundle by stored bundle id (basic)",
+		"method": "GET",
+		"path": "/network-token-bundle/{{nettoken_bundle_id_visa}}",
+		"headers": {
+			"scx-client-reference": "cl00060"
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"networkTokenBundleId",
+			"networkToken"
+		],
+		"debug": true
+	},
+	{
+		"id": "smb-basic-ntb-get-payment-credentials-visa",
+		"auth": "basic",
+		"description": "GET payment credentials for the Visa network token bundle",
+		"method": "GET",
+		"path": "/network-token-bundle/{{nettoken_bundle_id_visa}}/payment-credentials",
+		"headers": {
+			"scx-client-reference": "cl00060"
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId"
+		],
+		"debug": true
+	},
+	{
+		"id": "smb-basic-ntb-delete-visa",
+		"auth": "basic",
+		"description": "DELETE the Visa network token bundle",
+		"method": "DELETE",
+		"path": "/network-token-bundle/{{nettoken_bundle_id_visa}}",
+		"headers": {
+			"scx-client-reference": "cl00060"
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId"
+		]
+	}
+]

@@ -1,0 +1,954 @@
+[
+	{
+		"id": "smb-hmac-tokenize-dynamic-omit0",
+		"auth": "hmac",
+		"description": "Dynamic tokenize with omit=0 (tokens returned, not readable via /read)",
+		"method": "POST",
+		"path": "/tokenization/tokenize",
+		"query": {
+			"omit": 0
+		},
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB Tokenization omit0 {{mytimestamp}}",
+			"templateRef": "scx-470",
+			"values": [
+				{
+					"name": "card_26_fpe",
+					"value": "-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_26_fpt",
+					"value": "-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_62_fpe",
+					"value": "1-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_62_fpt",
+					"value": "a1-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_10_fpe",
+					"value": "987654"
+				},
+				{
+					"name": "card_10_fpt",
+					"value": "123456789"
+				},
+				{
+					"name": "card_holder",
+					"value": "{{rndnm}}"
+				},
+				{
+					"name": "card_number",
+					"value": "{{rndcc}}"
+				},
+				{
+					"name": "card_exp",
+					"value": "{{rndexp}}"
+				},
+				{
+					"name": "card_cvv",
+					"value": "{{rndcvv}}"
+				},
+				{
+					"name": "address_line1",
+					"value": "{{addr}}"
+				},
+				{
+					"name": "address_line2",
+					"value": "{{secaddr}}"
+				},
+				{
+					"name": "city",
+					"value": "{{city}}"
+				},
+				{
+					"name": "state",
+					"value": "{{state}}"
+				},
+				{
+					"name": "postal_code",
+					"value": "{{zip}}"
+				},
+				{
+					"name": "country",
+					"value": "US"
+				},
+				{
+					"name": "date",
+					"value": "01012023"
+				},
+				{
+					"name": "email",
+					"value": "qa@bluefin.com"
+				},
+				{
+					"name": "bank_account_number",
+					"value": "{{rndbankacct}}"
+				},
+				{
+					"name": "routing_number",
+					"value": "{{routing}}"
+				},
+				{
+					"name": "social_security_number",
+					"value": "{{rndssn}}"
+				},
+				{
+					"name": "phone_number",
+					"value": "{{phone}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"bfid",
+			"values"
+		],
+		"store": {
+			"bfid_omit0": "bfid",
+			"token_card_number_omit0": "values[name=card_number].value"
+		}
+	},
+	{
+		"id": "smb-hmac-detokenize-card-number-omit0",
+		"auth": "hmac",
+		"description": "Detokenize card_number using omit=0 BFID + returned token",
+		"method": "POST",
+		"path": "/tokenization/detokenize",
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB Detokenize omit0 {{mytimestamp}}",
+			"bfid": "{{bfid_omit0}}",
+			"values": [
+				{
+					"name": "card_number",
+					"value": "{{token_card_number_omit0}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"values"
+		],
+		"expectJsonEquals": {
+			"values.0.name": "card_number"
+		}
+	},
+	{
+		"id": "smb-hmac-tokenize-dynamic-omit1",
+		"auth": "hmac",
+		"description": "Dynamic tokenize with omit=1 (store only, no tokens in response)",
+		"method": "POST",
+		"path": "/tokenization/tokenize",
+		"query": {
+			"omit": 1
+		},
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB Tokenization omit1 {{mytimestamp}}",
+			"templateRef": "scx-470",
+			"values": [
+				{
+					"name": "card_26_fpe",
+					"value": "-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_26_fpt",
+					"value": "-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_62_fpe",
+					"value": "1-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_62_fpt",
+					"value": "a1-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_10_fpe",
+					"value": "987654"
+				},
+				{
+					"name": "card_10_fpt",
+					"value": "123456789"
+				},
+				{
+					"name": "card_holder",
+					"value": "{{rndnm}}"
+				},
+				{
+					"name": "card_number",
+					"value": "{{rndcc}}"
+				},
+				{
+					"name": "card_exp",
+					"value": "{{rndexp}}"
+				},
+				{
+					"name": "card_cvv",
+					"value": "{{rndcvv}}"
+				},
+				{
+					"name": "address_line1",
+					"value": "{{addr}}"
+				},
+				{
+					"name": "address_line2",
+					"value": "{{secaddr}}"
+				},
+				{
+					"name": "city",
+					"value": "{{city}}"
+				},
+				{
+					"name": "state",
+					"value": "{{state}}"
+				},
+				{
+					"name": "postal_code",
+					"value": "{{zip}}"
+				},
+				{
+					"name": "country",
+					"value": "US"
+				},
+				{
+					"name": "date",
+					"value": "01012023"
+				},
+				{
+					"name": "email",
+					"value": "qa@bluefin.com"
+				},
+				{
+					"name": "bank_account_number",
+					"value": "{{rndbankacct}}"
+				},
+				{
+					"name": "routing_number",
+					"value": "{{routing}}"
+				},
+				{
+					"name": "social_security_number",
+					"value": "{{rndssn}}"
+				},
+				{
+					"name": "phone_number",
+					"value": "{{phone}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"bfid"
+		],
+		"store": {
+			"bfid_omit1": "bfid"
+		}
+	},
+	{
+		"id": "smb-hmac-read-omit1",
+		"auth": "hmac",
+		"description": "Read tokens for omit=1 BFID (required, since tokens are not returned by tokenize)",
+		"method": "POST",
+		"path": "/tokenization/read",
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB READ omit1 {{mytimestamp}}",
+			"bfid": "{{bfid_omit1}}"
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"bfid",
+			"values"
+		],
+		"store": {
+			"token_card_number_omit1": "values[name=card_number].value"
+		}
+	},
+	{
+		"id": "smb-hmac-detokenize-card-number-omit1",
+		"auth": "hmac",
+		"description": "Detokenize card_number using omit=1 BFID + token from READ",
+		"method": "POST",
+		"path": "/tokenization/detokenize",
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB Detokenize omit1 {{mytimestamp}}",
+			"bfid": "{{bfid_omit1}}",
+			"values": [
+				{
+					"name": "card_number",
+					"value": "{{token_card_number_omit1}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"values"
+		],
+		"expectJsonEquals": {
+			"values.0.name": "card_number"
+		}
+	},
+	{
+		"id": "smb-hmac-tokenize-dynamic-omit2",
+		"auth": "hmac",
+		"description": "Dynamic tokenize with omit=2 (store + return tokens)",
+		"method": "POST",
+		"path": "/tokenization/tokenize",
+		"query": {
+			"omit": 2
+		},
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB Tokenization omit2 {{mytimestamp}}",
+			"templateRef": "scx-470",
+			"values": [
+				{
+					"name": "card_26_fpe",
+					"value": "-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_26_fpt",
+					"value": "-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_62_fpe",
+					"value": "1-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_62_fpt",
+					"value": "a1-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_10_fpe",
+					"value": "987654"
+				},
+				{
+					"name": "card_10_fpt",
+					"value": "123456789"
+				},
+				{
+					"name": "card_holder",
+					"value": "{{rndnm}}"
+				},
+				{
+					"name": "card_number",
+					"value": "{{rndcc}}"
+				},
+				{
+					"name": "card_exp",
+					"value": "{{rndexp}}"
+				},
+				{
+					"name": "card_cvv",
+					"value": "{{rndcvv}}"
+				},
+				{
+					"name": "address_line1",
+					"value": "{{addr}}"
+				},
+				{
+					"name": "address_line2",
+					"value": "{{secaddr}}"
+				},
+				{
+					"name": "city",
+					"value": "{{city}}"
+				},
+				{
+					"name": "state",
+					"value": "{{state}}"
+				},
+				{
+					"name": "postal_code",
+					"value": "{{zip}}"
+				},
+				{
+					"name": "country",
+					"value": "US"
+				},
+				{
+					"name": "date",
+					"value": "01012023"
+				},
+				{
+					"name": "email",
+					"value": "qa@bluefin.com"
+				},
+				{
+					"name": "bank_account_number",
+					"value": "{{rndbankacct}}"
+				},
+				{
+					"name": "routing_number",
+					"value": "{{routing}}"
+				},
+				{
+					"name": "social_security_number",
+					"value": "{{rndssn}}"
+				},
+				{
+					"name": "phone_number",
+					"value": "{{phone}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"bfid",
+			"values"
+		],
+		"store": {
+			"bfid_omit2": "bfid",
+			"token_card_number_omit2": "values[name=card_number].value"
+		}
+	},
+	{
+		"id": "smb-hmac-read-omit2",
+		"auth": "hmac",
+		"description": "READ tokens for omit=2 BFID (optional, but should work since tokens are stored)",
+		"method": "POST",
+		"path": "/tokenization/read",
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB READ omit2 {{mytimestamp}}",
+			"bfid": "{{bfid_omit2}}"
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"bfid",
+			"values"
+		]
+	},
+	{
+		"id": "smb-hmac-detokenize-card-number-omit2",
+		"auth": "hmac",
+		"description": "Detokenize card_number using omit=2 BFID + returned token",
+		"method": "POST",
+		"path": "/tokenization/detokenize",
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB Detokenize omit2 {{mytimestamp}}",
+			"bfid": "{{bfid_omit2}}",
+			"values": [
+				{
+					"name": "card_number",
+					"value": "{{token_card_number_omit2}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"values"
+		],
+		"expectJsonEquals": {
+			"values.0.name": "card_number"
+		}
+	},
+	{
+		"id": "smb-basic-tokenize-dynamic-omit0",
+		"auth": "basic",
+		"description": "Dynamic tokenize with omit=0 (tokens returned, not readable via /read)",
+		"method": "POST",
+		"path": "/tokenization/tokenize",
+		"query": {
+			"omit": 0
+		},
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB Tokenization omit0 {{mytimestamp}}",
+			"templateRef": "scx-470",
+			"values": [
+				{
+					"name": "card_26_fpe",
+					"value": "-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_26_fpt",
+					"value": "-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_62_fpe",
+					"value": "1-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_62_fpt",
+					"value": "a1-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_10_fpe",
+					"value": "987654"
+				},
+				{
+					"name": "card_10_fpt",
+					"value": "123456789"
+				},
+				{
+					"name": "card_holder",
+					"value": "{{rndnm}}"
+				},
+				{
+					"name": "card_number",
+					"value": "{{rndcc}}"
+				},
+				{
+					"name": "card_exp",
+					"value": "{{rndexp}}"
+				},
+				{
+					"name": "card_cvv",
+					"value": "{{rndcvv}}"
+				},
+				{
+					"name": "address_line1",
+					"value": "{{addr}}"
+				},
+				{
+					"name": "address_line2",
+					"value": "{{secaddr}}"
+				},
+				{
+					"name": "city",
+					"value": "{{city}}"
+				},
+				{
+					"name": "state",
+					"value": "{{state}}"
+				},
+				{
+					"name": "postal_code",
+					"value": "{{zip}}"
+				},
+				{
+					"name": "country",
+					"value": "US"
+				},
+				{
+					"name": "date",
+					"value": "01012023"
+				},
+				{
+					"name": "email",
+					"value": "qa@bluefin.com"
+				},
+				{
+					"name": "bank_account_number",
+					"value": "{{rndbankacct}}"
+				},
+				{
+					"name": "routing_number",
+					"value": "{{routing}}"
+				},
+				{
+					"name": "social_security_number",
+					"value": "{{rndssn}}"
+				},
+				{
+					"name": "phone_number",
+					"value": "{{phone}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"bfid",
+			"values"
+		],
+		"store": {
+			"bfid_omit0": "bfid",
+			"token_card_number_omit0": "values[name=card_number].value"
+		}
+	},
+	{
+		"id": "smb-basic-detokenize-card-number-omit0",
+		"auth": "basic",
+		"description": "Detokenize card_number using omit=0 BFID + returned token",
+		"method": "POST",
+		"path": "/tokenization/detokenize",
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB Detokenize omit0 {{mytimestamp}}",
+			"bfid": "{{bfid_omit0}}",
+			"values": [
+				{
+					"name": "card_number",
+					"value": "{{token_card_number_omit0}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"values"
+		],
+		"expectJsonEquals": {
+			"values.0.name": "card_number"
+		}
+	},
+	{
+		"id": "smb-basic-tokenize-dynamic-omit1",
+		"auth": "basic",
+		"description": "Dynamic tokenize with omit=1 (store only, no tokens in response)",
+		"method": "POST",
+		"path": "/tokenization/tokenize",
+		"query": {
+			"omit": 1
+		},
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB Tokenization omit1 {{mytimestamp}}",
+			"templateRef": "scx-470",
+			"values": [
+				{
+					"name": "card_26_fpe",
+					"value": "-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_26_fpt",
+					"value": "-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_62_fpe",
+					"value": "1-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_62_fpt",
+					"value": "a1-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_10_fpe",
+					"value": "987654"
+				},
+				{
+					"name": "card_10_fpt",
+					"value": "123456789"
+				},
+				{
+					"name": "card_holder",
+					"value": "{{rndnm}}"
+				},
+				{
+					"name": "card_number",
+					"value": "{{rndcc}}"
+				},
+				{
+					"name": "card_exp",
+					"value": "{{rndexp}}"
+				},
+				{
+					"name": "card_cvv",
+					"value": "{{rndcvv}}"
+				},
+				{
+					"name": "address_line1",
+					"value": "{{addr}}"
+				},
+				{
+					"name": "address_line2",
+					"value": "{{secaddr}}"
+				},
+				{
+					"name": "city",
+					"value": "{{city}}"
+				},
+				{
+					"name": "state",
+					"value": "{{state}}"
+				},
+				{
+					"name": "postal_code",
+					"value": "{{zip}}"
+				},
+				{
+					"name": "country",
+					"value": "US"
+				},
+				{
+					"name": "date",
+					"value": "01012023"
+				},
+				{
+					"name": "email",
+					"value": "qa@bluefin.com"
+				},
+				{
+					"name": "bank_account_number",
+					"value": "{{rndbankacct}}"
+				},
+				{
+					"name": "routing_number",
+					"value": "{{routing}}"
+				},
+				{
+					"name": "social_security_number",
+					"value": "{{rndssn}}"
+				},
+				{
+					"name": "phone_number",
+					"value": "{{phone}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"bfid"
+		],
+		"store": {
+			"bfid_omit1": "bfid"
+		}
+	},
+	{
+		"id": "smb-basic-read-omit1",
+		"auth": "basic",
+		"description": "Read tokens for omit=1 BFID (required, since tokens are not returned by tokenize)",
+		"method": "POST",
+		"path": "/tokenization/read",
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB READ omit1 {{mytimestamp}}",
+			"bfid": "{{bfid_omit1}}"
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"bfid",
+			"values"
+		],
+		"store": {
+			"token_card_number_omit1": "values[name=card_number].value"
+		}
+	},
+	{
+		"id": "smb-basic-detokenize-card-number-omit1",
+		"auth": "basic",
+		"description": "Detokenize card_number using omit=1 BFID + token from READ",
+		"method": "POST",
+		"path": "/tokenization/detokenize",
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB Detokenize omit1 {{mytimestamp}}",
+			"bfid": "{{bfid_omit1}}",
+			"values": [
+				{
+					"name": "card_number",
+					"value": "{{token_card_number_omit1}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"values"
+		],
+		"expectJsonEquals": {
+			"values.0.name": "card_number"
+		}
+	},
+	{
+		"id": "smb-basic-tokenize-dynamic-omit2",
+		"auth": "basic",
+		"description": "Dynamic tokenize with omit=2 (store + return tokens)",
+		"method": "POST",
+		"path": "/tokenization/tokenize",
+		"query": {
+			"omit": 2
+		},
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB Tokenization omit2 {{mytimestamp}}",
+			"templateRef": "scx-470",
+			"values": [
+				{
+					"name": "card_26_fpe",
+					"value": "-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_26_fpt",
+					"value": "-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_62_fpe",
+					"value": "1-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_62_fpt",
+					"value": "a1-@_:%/+!(). ;,'"
+				},
+				{
+					"name": "card_10_fpe",
+					"value": "987654"
+				},
+				{
+					"name": "card_10_fpt",
+					"value": "123456789"
+				},
+				{
+					"name": "card_holder",
+					"value": "{{rndnm}}"
+				},
+				{
+					"name": "card_number",
+					"value": "{{rndcc}}"
+				},
+				{
+					"name": "card_exp",
+					"value": "{{rndexp}}"
+				},
+				{
+					"name": "card_cvv",
+					"value": "{{rndcvv}}"
+				},
+				{
+					"name": "address_line1",
+					"value": "{{addr}}"
+				},
+				{
+					"name": "address_line2",
+					"value": "{{secaddr}}"
+				},
+				{
+					"name": "city",
+					"value": "{{city}}"
+				},
+				{
+					"name": "state",
+					"value": "{{state}}"
+				},
+				{
+					"name": "postal_code",
+					"value": "{{zip}}"
+				},
+				{
+					"name": "country",
+					"value": "US"
+				},
+				{
+					"name": "date",
+					"value": "01012023"
+				},
+				{
+					"name": "email",
+					"value": "qa@bluefin.com"
+				},
+				{
+					"name": "bank_account_number",
+					"value": "{{rndbankacct}}"
+				},
+				{
+					"name": "routing_number",
+					"value": "{{routing}}"
+				},
+				{
+					"name": "social_security_number",
+					"value": "{{rndssn}}"
+				},
+				{
+					"name": "phone_number",
+					"value": "{{phone}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"bfid",
+			"values"
+		],
+		"store": {
+			"bfid_omit2": "bfid",
+			"token_card_number_omit2": "values[name=card_number].value"
+		}
+	},
+	{
+		"id": "smb-basic-read-omit2",
+		"auth": "basic",
+		"description": "READ tokens for omit=2 BFID (optional, but should work since tokens are stored)",
+		"method": "POST",
+		"path": "/tokenization/read",
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB READ omit2 {{mytimestamp}}",
+			"bfid": "{{bfid_omit2}}"
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"bfid",
+			"values"
+		]
+	},
+	{
+		"id": "smb-basic-detokenize-card-number-omit2",
+		"auth": "basic",
+		"description": "Detokenize card_number using omit=2 BFID + returned token",
+		"method": "POST",
+		"path": "/tokenization/detokenize",
+		"headers": {
+			"Content-Type": "application/json"
+		},
+		"body": {
+			"reference": "SMB Detokenize omit2 {{mytimestamp}}",
+			"bfid": "{{bfid_omit2}}",
+			"values": [
+				{
+					"name": "card_number",
+					"value": "{{token_card_number_omit2}}"
+				}
+			]
+		},
+		"expectStatus": 200,
+		"expectJsonFields": [
+			"messageId",
+			"values"
+		],
+		"expectJsonEquals": {
+			"values.0.name": "card_number"
+		}
+	}
+]

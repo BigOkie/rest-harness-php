@@ -1,0 +1,29 @@
+# Composer dependencies
+/vendor/
+
+# Runtime data and generated output
+/var/
+/logs/
+/artifacts/
+*.log
+*.csv
+
+# Local credentials and configuration
+/use_these.txt
+/auth.json
+/creds/
+.env
+.env.*
+!.env.example
+
+# Temporary and backup files
+*.bak
+*.bak.*
+*.tmp
+*.swp
+.php-cs-fixer.cache
+
+# Editor and OS metadata
+/.vscode/
+.DS_Store
+Thumbs.db

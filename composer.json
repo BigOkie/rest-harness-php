@@ -1,0 +1,12 @@
+{
+  "name": "shieldconex/rest-harness",
+  "description": "REST regression harness for ShieldConex",
+  "require": {
+    "php": ">=8.1"
+  },
+  "autoload": {
+    "psr-4": {
+      "RestHarness\\": "src/"
+    }
+  }
+}
