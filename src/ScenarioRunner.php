@@ -372,6 +372,17 @@ class ScenarioRunner
                 $error = "Expected HTTP {$sc['expectStatus']}, got {$status}";
             }
 
+            // Validate required JSON response fields.
+            if ($success && isset($sc['expectJsonFields'])) {
+                foreach ($sc['expectJsonFields'] as $field) {
+                    if ($this->extractField($json, $field) === null) {
+                        $success = false;
+                        $error = "Missing or null required JSON field: {$field}";
+                        break;
+                    }
+                }
+            }
+
             if ($success && isset($sc['expectJsonEquals'])) {
                 // Resolve dynamic and stored variables in expected values.
                 $expectJsonEquals = $this->substitute($sc['expectJsonEquals']);
