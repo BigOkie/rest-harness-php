@@ -1,0 +1,40 @@
+[
+    {
+        "id": "fpe-tokenize-dynamic",
+        "description": "FPE-only tokenization using v1.1 template with default omit behavior",
+        "auth": "basic",
+        "method": "POST",
+        "path": "/tokenization/tokenize",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "reference": "SMB Tokenization test v1.1 template fpe-only-cc-11 {{mytimestamp}}",
+            "templateRef": "72d7aff12f6c72ae23000df0826d71e0",
+            "values": [
+                {
+                    "name": "card_holder",
+                    "value": "{{rndnm}}"
+                },
+                {
+                    "name": "card_number",
+                    "value": "{{rndcc}}"
+                },
+                {
+                    "name": "card_exp",
+                    "value": "{{rndexp}}"
+                },
+                {
+                    "name": "card_cvv",
+                    "value": "{{rndcvv}}"
+                }
+            ]
+        },
+        "expectStatus": 200,
+        "expectJsonFields": [
+            "messageId",
+            "bfid",
+            "values"
+        ]
+    }
+]
